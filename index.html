@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night City RP | نايت سيتي</title>
+    <meta name="description" content="نايت سيتي رول بلاي - تجربة المستقبل في الحياة الواقعية.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body>
+    <!-- Visual Assets -->
+    <div class="mesh-bg"></div>
+    <div class="noise-overlay"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanline"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Smooth Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Sidebar Nav -->
+    <nav class="side-nav">
+        <div class="nav-links">
+            <a href="#home" title="الرئيسية"><i class="fas fa-ghost"></i></a>
+            <a href="#features" title="المميزات"><i class="fas fa-bolt"></i></a>
+            <a href="#rules" title="القوانين"><i class="fas fa-fingerprint"></i></a>
+            <a href="#jobs" title="الوظائف"><i class="fas fa-briefcase"></i></a>
+            <a href="#store" title="المتجر"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero-split">
+            <div class="hero-visual">
+                <div class="hero-slider-wrap">
+                    <div class="hero-slider" id="hero-slider">
+                        <!-- Images injected via JS -->
+                    </div>
+                    <div class="slider-nav">
+                        <button id="prev-slide"><i class="fas fa-chevron-right"></i></button>
+                        <button id="next-slide"><i class="fas fa-chevron-left"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-content" data-reveal>
+                <h1 class="glitch-text" data-text="NAIGHT CITY" id="server-name">NAIGHT CITY RP</h1>
+                <p id="about-text" class="reveal-text">سيرفرنا هو المكان الأمثل لتجربة حياة واقعية لا تُنسى. اكتشف
+                    عالماً بلا حدود حيث الخيال هو الحقيقة الوحيدة.</p>
+                <div class="hero-actions">
+                    <a href="#" class="cyber-btn primary store-link">اكتشف العالم</a>
+                    <a href="#" class="cyber-btn secondary" id="discord-btn">ديسكورد السيرفر</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 10% 0 5%;">
+            <!-- Features -->
+            <section id="features" class="section">
+                <h2 id="features-title" class="section-title" data-reveal>ـ المميزات الحصرية</h2>
+                <div class="features-flex" id="features-list">
+                    <!-- Dynamic -->
+                </div>
+            </section>
+
+            <!-- Rules -->
+            <section id="rules" class="section">
+                <h2 id="rules-title" class="section-title" data-reveal>ـ بروتوكولات السيرفر</h2>
+                <div id="rules-list">
+                    <!-- Dynamic Accordion -->
+                </div>
+            </section>
+
+            <!-- Jobs (FIXED DESIGN) -->
+            <section id="jobs" class="section">
+                <h2 id="jobs-title" class="section-title" data-reveal>ـ وظائف المدينة</h2>
+                <div class="jobs-grid" id="jobs-list">
+                    <!-- Dynamic Cards -->
+                </div>
+            </section>
+
+            <!-- Media -->
+            <section id="media" class="section">
+                <h2 id="media-title" class="section-title" data-reveal>ـ معرض الميديا</h2>
+                <div id="video-list"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+                    <!-- Dynamic -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="cyber-footer">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px;">
+            <div>
+                <img src="./logo.png" alt="Logo" style="height: 60px; filter: drop-shadow(0 0 10px var(--primary));">
+                <p style="margin-top: 20px; opacity: 0.5;">نايت سيتي رول بلاي - © 2026</p>
+            </div>
+            <div class="footer-socials" style="display: flex; gap: 30px; font-size: 1.5rem;">
+                <a href="#" class="discord-link-footer" style="color: #fff;"><i class="fab fa-discord"></i></a>
+                <a href="#" style="color: #fff;"><i class="fab fa-youtube"></i></a>
+                <a href="#" style="color: #fff;"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Store View Overlay -->
+    <div id="store-view" class="store-overlay">
+        <div class="store-container">
+            <header class="store-header">
+                <h1>متجر السيرفر</h1>
+                <div style="display: flex; gap: 20px;">
+                    <button id="cart-toggle" class="cart-toggle-btn">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span id="cart-count">0</span>
+                    </button>
+                    <button id="close-store"><i class="fas fa-times"></i></button>
+                </div>
+            </header>
+
+            <div class="store-layout">
+                <div class="store-main">
+                    <div class="store-tabs">
+                        <button class="tab-btn active" data-tab="packages">الحزم والحصريات</button>
+                    </div>
+
+                    <div class="store-grid" id="store-items-list">
+                        <!-- Packages injected here -->
+                    </div>
+                </div>
+
+                <div class="store-cart-sidebar" id="store-cart">
+                    <div class="cart-inner">
+                        <div class="cart-header">
+                            <h3>سلة المشتريات</h3>
+                        </div>
+                        <div id="cart-items" class="cart-items-list">
+                            <p class="empty-msg">السلة فارغة</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="cart-total">
+                                <span>الإجمالي:</span>
+                                <span id="cart-total-val">0 SAR</span>
+                            </div>
+                            <button id="checkout-btn" class="checkout-btn primary">شراء (PayPal)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./src/config.js"></script>
+    <script src="./src/main.js"></script>
+</body>
+
+</html>
